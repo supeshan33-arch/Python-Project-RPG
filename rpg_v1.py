@@ -1,0 +1,92 @@
+# Mini-RPG - Version 1
+# Hauptmenü mit Hauptschleife und Beenden
+
+import random
+
+def angriff(min_schaden, max_schaden):
+    schaden = random.randint(5, 30)
+    return schaden
+
+# Startwerte vom Spieler
+leben = 100
+gold = 20
+besiegt = 0
+schwert = False
+
+# was der Spieler dabei hat
+inventar = {"Heiltrank": 1}
+
+# alle Monster mit ihren Werten
+monster = {
+    "Schleim": {"leben": 20, "min": 2, "max": 5, "gold": 5},
+    "Goblin": {"leben": 35, "min": 4, "max": 8, "gold": 10},
+    "Ork": {"leben": 50, "min": 6, "max": 12, "gold": 20}
+}
+monster_namen = ["Schleim", "Goblin", "Ork"]
+
+# Hauptschleife: läuft, solange der Spieler noch Leben hat
+while spieler["leben"] > 0:
+    print()
+    print("=== MINI-RPG ===")
+    print("Leben:", spieler["leben"], "| Gold:", spieler["gold"])
+    print()
+    print("1 = Kämpfen")
+    print("2 = Shop")
+    print("3 = Inventar")
+    print("4 = Heiltrank benutzen")
+    print("5 = Beenden")
+
+    wahl = input("Deine Wahl: ")
+
+    if wahl == "1":
+        nummer = random.randint(0, 2)
+        name = monster_namen[nummer]
+        monster_leben = monster[name]["leben"]
+        print("Ein", name, "taucht auf!")
+
+        # solange beide leben
+        while monster_leben > 0 and spieler["leben"] > 0:
+            print()
+            print("Deine Leben:", spieler["leben"], " | Schleim:", monster_leben)
+            aktion = input("1 = Angreifen, 2 = Fliehen: ")
+
+            if aktion == "1":
+                schaden = angriff(5, 10)
+                monster_leben = monster_leben - schaden
+                print("Du machst", schaden, "Schaden.")
+            elif aktion == "2":
+                print("Du bist abgehauen.")
+                break
+            else:
+                print("Bitte 1 oder 2 eingeben.")
+                continue
+
+            # Angreifen
+            if monster_leben > 0:
+                schaden = angriff(2, 5)
+                spieler["leben"] = spieler["leben"] - schaden
+                print("Der Schleim macht", schaden, "Schaden.")
+
+        # Gewinner entscheiden
+        if monster_leben <= 0:
+            print("Du hast den Schleim besiegt!")
+            spieler["besiegt"] = spieler["besiegt"] + 1
+        elif spieler["leben"] <= 0:
+            print("GAME OVER")
+
+
+        elif wahl == "2":
+
+elif wahl == "2":
+print("Shop kommt noch.")
+elif wahl == "3":
+    print("Inventar kommt noch.")
+elif wahl == "4":
+    print("Heiltrank kommt noch.")
+elif wahl == "5":
+    print("Spiel beendet.")
+    break
+else:
+        print("Ungültige Eingabe, bitte 1 bis 5 eingeben.")
+
+

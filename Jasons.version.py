@@ -14,6 +14,13 @@ def heilen(leben):
         leben = 100
     return leben
 
+# auswertung
+def auswertung(besiegt, gold):
+    print()
+    print("=== SPIELENDE ===")
+    print("Besiegte Monster:", besiegt)
+    print("Übriges Gold:", gold)
+
 
 # Spieler-Daten und Inventar (Start: 100 Leben, 20 Gold, 1 Heiltrank)
 spieler = {"leben": 100, "gold": 20, "besiegt": 0, "schwert": False}
@@ -57,7 +64,10 @@ while spieler["leben"] > 0:
             aktion = input("1 = Angreifen, 2 = Fliehen: ")
 
             if aktion == "1":
-                schaden = angriff(5, 10)
+                if spieler["schwert"] == True:
+                    schaden = angriff(10, 15)
+                else:
+                    schaden = angriff(5, 10)
                 monster_leben = monster_leben - schaden
                 print("Du machst", schaden, "Schaden.")
             elif aktion == "2":
@@ -79,22 +89,27 @@ while spieler["leben"] > 0:
             spieler["besiegt"] = spieler["besiegt"] + 1
             spieler["gold"] = spieler["gold"] + monster[name]["gold"]
             print("Du bekommst", monster[name]["gold"], "Gold.")
-        elif spieler["leben"] <= 0:
+
+    elif spieler["leben"] <= 0:
             print("GAME OVER")
-
-
-        elif wahl == "2":
-
-elif wahl == "2":
-print("Shop kommt noch.")
-elif wahl == "3":
-    print("Inventar kommt noch.")
-elif wahl == "4":
-    print("Heiltrank kommt noch.")
-elif wahl == "5":
-    print("Spiel beendet.")
-    break
-else:
+    elif wahl == "2":
+        print("Shop kommt noch.")
+    elif wahl == "3":
+        print("Inventar kommt noch.")
+    elif wahl == "4":
+        if inventar["Heiltrank"] > 0:
+            spieler["leben"] = heilen(spieler["leben"])
+            inventar["Heiltrank"] = inventar["Heiltrank"] - 1
+            print("Du hast jetzt", spieler["leben"], "Leben.")
+        else:
+            print("Du hast keinen Heiltrank.")
+    elif wahl == "5":
+        print("Spiel beendet.")
+        break
+    else:
         print("Ungültige Eingabe, bitte 1 bis 5 eingeben.")
 
 
+
+# Endbildschirm
+auswertung(spieler["besiegt"], spieler["gold"])

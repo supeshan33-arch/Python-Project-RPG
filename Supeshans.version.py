@@ -70,13 +70,13 @@ held = input("Wie heisst dein Held? ")
 if held == "":
     held = "Namenloser Held"
 # kleines Easter Egg für den Lehrer
-if held == "Moritz Feuchter" or held == "Herr Feuchter" or held == "moritz feuchter" or held == "herr feuchter":
+if held == "Moritz Feuchter" or held == "Herr Feuchter" or held == "moritz feuchter" or held == "herr feuchter" or held == "momo":
     spieler["gold"] = 5
     print()
     print("Oh, Sie sind ein Lehrer!")
     print("Lehrer verdienen ja schon genug, darum haben Sie nur 5 Gold.")
     print("Viel Glück im Wald, Herr Feuchter.")
-
+# ja dieser text ist von AI, programmiert von uns :)
 print()
 print("Also gut,", held + ". Das Dorf zählt auf dich!")
 print()
@@ -102,7 +102,7 @@ while spieler["leben"] > 0:
     wahl = input("Deine Wahl: ")
 
     if wahl == "1":
-        nummer = random.randint(0, 2)
+        nummer = random.randint(0, 2) #ausgesucht welches monster kommt
         name = monster_namen[nummer]
         monster_leben = monster[name]["leben"]
         print("Ein", name, "taucht auf!")
@@ -161,7 +161,7 @@ while spieler["leben"] > 0:
             except:
                 print('"Das ist doch keine Zahl", sagt der Händler.')
                 continue
-            #story von AI :)
+            #story von AI, elif schleife ist von uns (schauen sie sich frühere versionen an) :)
             preis = anzahl * 10
             if anzahl <= 0:
                 print('"Sehr witzig", sagt der Händler.')

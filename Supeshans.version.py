@@ -38,14 +38,14 @@ def genug_gold(gold, preis):
 def weiter():
     input("(Enter drücken zum Weitermachen)")
 
-# Spieler-Daten und Inventar (Start: 100 Leben, 20 Gold, 1 Heiltrank)
+# Stats (Start: 100 Leben, 20 Gold, 1 Heiltrank)
 spieler = {"leben": 100, "gold": 20, "besiegt": 0, "schwert": False}
 inventar = {"Heiltrank": 1}
 
-# was der Spieler dabei hat
+# Inventar
 inventar = {"Heiltrank": 1}
 
-# alle Monster mit ihren Werten
+# Monsters
 monster = {
     "Schleim": {"leben": 20, "min": 2, "max": 5, "gold": 5},
     "Goblin": {"leben": 35, "min": 4, "max": 8, "gold": 10},
@@ -53,10 +53,10 @@ monster = {
 }
 monster_namen = ["Schleim", "Goblin", "Ork"]
 
-# was man im shop kaufen kann und wie viel es kostet
+# Shop
 shop = {"Heiltrank": 10, "Schwert": 30}
 
-# Einleitung
+# Story
 print("====================================")
 print("       Willkommen beim MINI-RPG")
 print("====================================")
@@ -69,6 +69,13 @@ print()
 held = input("Wie heisst dein Held? ")
 if held == "":
     held = "Namenloser Held"
+# kleines Easter Egg für den Lehrer
+if held == "Moritz Feuchter" or held == "Herr Feuchter" or held == "moritz feuchter" or held == "herr feuchter":
+    spieler["gold"] = 5
+    print()
+    print("Oh, Sie sind ein Lehrer!")
+    print("Lehrer verdienen ja schon genug, darum haben Sie nur 5 Gold.")
+    print("Viel Glück im Wald, Herr Feuchter.")
 
 print()
 print("Also gut,", held + ". Das Dorf zählt auf dich!")
@@ -80,7 +87,7 @@ print("- Wenn deine Leben auf 0 fallen, ist das Spiel vorbei.")
 print()
 weiter()
 
-# Hauptschleife: läuft, solange der Spieler noch Leben hat
+# Main game/hauptschleife
 while spieler["leben"] > 0:
     print()
     print("=== MINI-RPG ===")
@@ -148,13 +155,13 @@ while spieler["leben"] > 0:
         kauf = input("Was willst du kaufen? ")
 
         if kauf == "1":
-            # bei Buchstaben würde int() abstürzen, darum try/except
+            # safed falls buchstaben kommen
             try:
                 anzahl = int(input("Wie viele Heiltränke willst du? "))
             except:
                 print('"Das ist doch keine Zahl", sagt der Händler.')
                 continue
-
+            #story von AI :)
             preis = anzahl * 10
             if anzahl <= 0:
                 print('"Sehr witzig", sagt der Händler.')
@@ -188,7 +195,7 @@ while spieler["leben"] > 0:
         weiter()
 
         if kauf == "1":
-            # try damit es nicht abstürzt wenn man buchstaben eingibt
+            # was wenn buchstabe
             try:
                 anzahl = int(input("Wie viele Heiltränke? "))
                 preis = anzahl * shop["Heiltrank"]
@@ -205,7 +212,7 @@ while spieler["leben"] > 0:
                 print("Bitte eine Zahl eingeben.")
 
         elif kauf == "2":
-            # schwert kann man nur einmal kaufen
+            # restriction auf schwert anzahl
             if spieler["schwert"] == True:
                 print("Du hast schon ein Schwert.")
             elif genug_gold(spieler["gold"], shop["Schwert"]):

@@ -135,7 +135,7 @@ while spieler["leben"] > 0:
 
     elif spieler["leben"] <= 0:
             print("GAME OVER")
-       elif wahl == "2":
+    elif wahl == "2":
         print()
         print("--- Shop ---")
         print("Der Händler schaut von seiner Zeitung auf.")
@@ -223,16 +223,29 @@ while spieler["leben"] > 0:
 
     elif wahl == "3":
         zeige_inventar(inventar)
+
     elif wahl == "4":
-        if inventar["Heiltrank"] > 0:
+        if spieler["leben"] >= 100:
+            print("Du hast schon volle Leben, trink ihn lieber später.")
+        elif inventar["Heiltrank"] > 0:
+            vorher = spieler["leben"]
             spieler["leben"] = heilen(spieler["leben"])
             inventar["Heiltrank"] = inventar["Heiltrank"] - 1
-            print("Du hast jetzt", spieler["leben"], "Leben.")
+            print("Du trinkst einen Heiltrank.")
+            print("Leben vorher:", vorher, "| Leben jetzt:", spieler["leben"])
+
+            if inventar["Heiltrank"] == 0:
+                print("Das war dein letzter. Neue gibts im Shop für 10 Gold.")
+            else:
+                print("Heiltränke übrig:", inventar["Heiltrank"])
         else:
-            print("Du hast keinen Heiltrank.")
+            print("Du hast keinen Heiltrank mehr.")
+            print("Im Shop kosten sie 10 Gold.")
+        weiter()
+
     elif wahl == "5":
-        print("Spiel beendet.")
-        break
+     print("Spiel beendet.")
+     break
     else:
         print("Ungültige Eingabe, bitte 1 bis 5 eingeben.")
 

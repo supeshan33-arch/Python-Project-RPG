@@ -35,6 +35,9 @@ def genug_gold(gold, preis):
     else:
         return False
 
+def weiter():
+    input("(Enter drücken zum Weitermachen)")
+
 # Spieler-Daten und Inventar (Start: 100 Leben, 20 Gold, 1 Heiltrank)
 spieler = {"leben": 100, "gold": 20, "besiegt": 0, "schwert": False}
 inventar = {"Heiltrank": 1}
@@ -52,6 +55,30 @@ monster_namen = ["Schleim", "Goblin", "Ork"]
 
 # was man im shop kaufen kann und wie viel es kostet
 shop = {"Heiltrank": 10, "Schwert": 30}
+
+# Einleitung
+print("====================================")
+print("       Willkommen beim MINI-RPG")
+print("====================================")
+print()
+print("Du wachst am Rand eines dunklen Waldes auf.")
+print("Im Wald wohnen Monster, und die Dorfbewohner haben Angst.")
+print("Du hast ein bisschen Gold und einen Heiltrank dabei.")
+print()
+
+held = input("Wie heisst dein Held? ")
+if held == "":
+    held = "Namenloser Held"
+
+print()
+print("Also gut,", held + ". Das Dorf zählt auf dich!")
+print()
+print("So funktioniert das Spiel:")
+print("- Kämpfe gegen Monster und verdiene Gold.")
+print("- Im Shop kannst du Heiltränke und ein Schwert kaufen.")
+print("- Wenn deine Leben auf 0 fallen, ist das Spiel vorbei.")
+print()
+weiter()
 
 # Hauptschleife: läuft, solange der Spieler noch Leben hat
 while spieler["leben"] > 0:

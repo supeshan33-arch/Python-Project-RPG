@@ -155,30 +155,32 @@ while spieler["leben"] > 0:
         kauf = input("Was willst du kaufen? ")
 
         if kauf == "1":
-            # safed falls buchstaben kommen
+            # was wenn buchstabe
             try:
                 anzahl = int(input("Wie viele Heiltränke willst du? "))
-            except:
+                preis = anzahl * shop["Heiltrank"]
+
+                #story von AI, elif schleife ist von uns (schauen sie sich frühere versionen an) :)
+                if anzahl <= 0:
+                    print('"Sehr witzig", sagt der Händler.')
+                elif genug_gold(spieler["gold"], preis):
+                    spieler["gold"] = spieler["gold"] - preis
+                    inventar["Heiltrank"] = inventar["Heiltrank"] + anzahl
+                    print("Du hast", anzahl, "Heiltrank/Heiltränke für", preis, "Gold gekauft.")
+                    print("Du hast jetzt", inventar["Heiltrank"], "Heiltrank/Heiltränke und noch", spieler["gold"], "Gold.")
+                else:
+                    print('"Das kannst du dir nicht leisten", sagt der Händler.')
+                    print("Das kostet", preis, "Gold, du hast aber nur", spieler["gold"], "Gold.")
+                    print("Dir fehlen", preis - spieler["gold"], "Gold. Besiege zuerst ein paar Monster.")
+            except ValueError:
                 print('"Das ist doch keine Zahl", sagt der Händler.')
-                continue
-            #story von AI, elif schleife ist von uns (schauen sie sich frühere versionen an) :)
-            preis = anzahl * 10
-            if anzahl <= 0:
-                print('"Sehr witzig", sagt der Händler.')
-            elif genug_gold(spieler["gold"], preis):
-                spieler["gold"] = spieler["gold"] - preis
-                inventar["Heiltrank"] = inventar["Heiltrank"] + anzahl
-                print("Du hast", anzahl, "Heiltrank/Heiltränke für", preis, "Gold gekauft.")
-                print("Du hast jetzt", inventar["Heiltrank"], "Heiltrank/Heiltränke und noch", spieler["gold"], "Gold.")
-            else:
-                print('"Das kannst du dir nicht leisten", sagt der Händler.')
-                print("Das kostet", preis, "Gold, du hast aber nur", spieler["gold"], "Gold.")
-                print("Dir fehlen", preis - spieler["gold"], "Gold. Besiege zuerst ein paar Monster.")
+
         elif kauf == "2":
+            # restriction auf schwert anzahl
             if spieler["schwert"] == True:
                 print('"Du hast doch schon ein Schwert", sagt der Händler.')
-            elif genug_gold(spieler["gold"], 30):
-                spieler["gold"] = spieler["gold"] - 30
+            elif genug_gold(spieler["gold"], shop["Schwert"]):
+                spieler["gold"] = spieler["gold"] - shop["Schwert"]
                 spieler["schwert"] = True
                 inventar["Schwert"] = 1
                 print("Der Händler gibt dir ein glänzendes Schwert.")
@@ -186,47 +188,14 @@ while spieler["leben"] > 0:
                 print("Du hast noch", spieler["gold"], "Gold.")
             else:
                 print('"Das kannst du dir nicht leisten", sagt der Händler.')
-                print("Das Schwert kostet 30 Gold, du hast aber nur", spieler["gold"], "Gold.")
-                print("Dir fehlen", 30 - spieler["gold"], "Gold. Besiege zuerst ein paar Monster.")
+                print("Das Schwert kostet", shop["Schwert"], "Gold, du hast aber nur", spieler["gold"], "Gold.")
+                print("Dir fehlen", shop["Schwert"] - spieler["gold"], "Gold. Besiege zuerst ein paar Monster.")
+
         elif kauf == "3":
             print('"Bis zum nächsten Mal!", ruft der Händler.')
         else:
             print('"Wie bitte?", fragt der Händler. Du kannst 1, 2 oder 3 wählen.')
         weiter()
-
-        if kauf == "1":
-            # was wenn buchstabe
-            try:
-                anzahl = int(input("Wie viele Heiltränke? "))
-                preis = anzahl * shop["Heiltrank"]
-
-                if anzahl <= 0:
-                    print("Bitte eine Zahl grösser als 0 eingeben.")
-                elif genug_gold(spieler["gold"], preis):
-                    spieler["gold"] = spieler["gold"] - preis
-                    inventar["Heiltrank"] = inventar["Heiltrank"] + anzahl
-                    print("Du hast", anzahl, "Heiltränke gekauft.")
-                else:
-                    print("Du hast nicht genug Gold.")
-            except ValueError:
-                print("Bitte eine Zahl eingeben.")
-
-        elif kauf == "2":
-            # restriction auf schwert anzahl
-            if spieler["schwert"] == True:
-                print("Du hast schon ein Schwert.")
-            elif genug_gold(spieler["gold"], shop["Schwert"]):
-                spieler["gold"] = spieler["gold"] - shop["Schwert"]
-                spieler["schwert"] = True
-                inventar["Schwert"] = 1
-                print("Du hast ein Schwert gekauft.")
-            else:
-                print("Du hast nicht genug Gold.")
-
-        elif kauf == "3":
-            print("Du gehst aus dem Shop.")
-        else:
-            print("Bitte 1, 2 oder 3 eingeben.")
 
     elif wahl == "3":
         zeige_inventar(inventar)
